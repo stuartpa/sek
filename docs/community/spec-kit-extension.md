@@ -18,8 +18,9 @@ acceptance criteria into an executable **model**, **explore** it for edge cases,
 ## Prerequisites
 
 - [Spec Kit](https://github.github.io/spec-kit/) (`specify`) installed.
-- .NET SDK 10.0.303.
-- The `sek` tool: `dotnet tool install -g SpecExplorerKit.Tool`.
+- A .NET SDK supporting `net10.0` and the .NET 10 runtime.
+- Matching SEK tool and modeling packages. For a repository-local installation,
+  use `dotnet tool run sek -- version` and substitute `dotnet tool run sek --` for `sek`.
 
 ## Install the extension
 
@@ -90,7 +91,11 @@ The extension's catalog metadata is prepared in
 [Extension Publishing Guide](https://github.com/github/spec-kit/blob/main/extensions/EXTENSION-PUBLISHING-GUIDE.md),
 submit it via the **Extension Submission** issue template (do not PR the catalog
 directly). The release provides the `spec-kit-sek.zip` asset that the catalog's
-`download_url` points at.
+`download_url` points at. The packaging script checks the tool, model and extension
+versions together and writes the candidate entry to `dist/catalog.community.json`.
+Only update the tracked digest from the exact published archive.
+For a manual workflow run, supply the version from `extension.yml`; an older
+workflow default will be rejected rather than packaged with the wrong binaries.
 
 ## Related
 

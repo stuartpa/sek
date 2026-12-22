@@ -106,8 +106,13 @@ public sealed class CordAuthoringDocumentationTests
     [Fact]
     public void ReleaseSurface_packagesTheToolAndModelingRuntimeAtOneVersion()
     {
-        var props = File.ReadAllText(Path.Combine(Root, "Directory.Build.props"));
-        Assert.Contains("<VersionPrefix>0.1.3</VersionPrefix>", props, StringComparison.Ordinal);
+        var version = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "Directory.Build.props"))
+            .Descendants("VersionPrefix").Single().Value;
+        Assert.Contains($"\n  version: \"{version}\"", File.ReadAllText(Path.Combine(ExtensionRoot, "extension.yml")));
+        using var catalog = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "extensions", "catalog.community.json")));
+        var published = catalog.RootElement.GetProperty("extensions")[0];
+        Assert.EndsWith($"/v{published.GetProperty("version").GetString()}/spec-kit-sek.zip",
+            published.GetProperty("download_url").GetString());
 
         var cliProject = File.ReadAllText(Path.Combine(Root, "src", "Sek.Cli", "Sek.Cli.csproj"));
         Assert.Contains("<PackageId>SpecExplorerKit.Tool</PackageId>", cliProject, StringComparison.Ordinal);
