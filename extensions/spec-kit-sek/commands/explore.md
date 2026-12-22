@@ -1,3 +1,7 @@
+---
+description: Explore the model into a transition system and summarize behavior coverage.
+---
+
 # `/speckit.sek.explore`
 
 Explore the feature's **SpecExplorerKit** model into a finite-state transition
@@ -7,7 +11,8 @@ and reachable states before generating or running tests.
 ## Prerequisites
 
 - A SEK model + Cord exist for the feature (see `/speckit.sek.model`).
-- The `sek` tool is installed: `dotnet tool install -g SpecExplorerKit.Tool`.
+- Check `sek version`. If the project pins a local tool, use `dotnet tool run sek --`
+  instead of `sek` throughout. Do not install a different global version.
 
 ## Cord authority
 
@@ -19,7 +24,8 @@ do not infer semantics from parser acceptance or downstream documentation.
 
 ## Steps
 
-1. **Build the model** so the latest rules are compiled:
+1. **Build the model.** For a `proof` contract, use `sek build --project path/to/feature`
+   for attestation. Otherwise compile the latest rules:
    ```bash
    dotnet build path/to/Model.csproj
    ```

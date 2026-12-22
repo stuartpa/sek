@@ -89,6 +89,21 @@ public sealed class CordAuthoringDocumentationTests
     }
 
     [Fact]
+    public void CommandSources_canRenderCopilotAgentsForRepoLocalTools()
+    {
+        foreach (var path in Directory.EnumerateFiles(Path.Combine(ExtensionRoot, "commands"), "*.md"))
+        {
+            var command = File.ReadAllText(path);
+            Assert.Matches(@"^---\r?\ndescription: [^\r\n]+\r?\n---", command);
+            Assert.Contains("dotnet tool run sek --", command);
+            Assert.DoesNotContain("dotnet tool install -g", command);
+        }
+        var target = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "Directory.Build.props"))
+            .Descendants("TargetFramework").Single().Value;
+        Assert.Contains($"`{target}` SDK-style", File.ReadAllText(Path.Combine(ExtensionRoot, "commands", "model.md")));
+    }
+
+    [Fact]
     public void ReleaseSurface_packagesTheToolAndModelingRuntimeAtOneVersion()
     {
         var props = File.ReadAllText(Path.Combine(Root, "Directory.Build.props"));

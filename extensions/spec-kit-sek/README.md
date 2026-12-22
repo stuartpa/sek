@@ -18,8 +18,9 @@ that your implementation conforms.
 ## Installation
 
 ```bash
-# Install the SEK tool (dependency)
-dotnet tool install -g SpecExplorerKit.Tool
+# In a project with a local tool manifest, use the matching release packages.
+dotnet tool install SpecExplorerKit.Tool --version <version> --add-source <release-folder>
+dotnet tool run sek -- version
 
 # Add the extension to your Spec Kit project
 specify extension add sek --from https://github.com/stuartpa/sek/releases/latest/download/spec-kit-sek.zip
@@ -36,8 +37,8 @@ specify extension add --dev ./extensions/spec-kit-sek
 | Dependency | Version | Purpose |
 |---|---|---|
 | Spec Kit | `>= 0.1.0` | host toolkit |
-| .NET SDK | `10.0.303` | builds and runs SEK |
-| `sek` tool | latest | model exploration & conformance |
+| .NET | SDK supporting `net10.0` and runtime 10 | builds and runs the model |
+| `sek` tool | match the extension release | model exploration & conformance |
 | `SpecExplorerKit.Modeling` | matching SEK version | model-program compile-time/runtime API |
 
 ## Usage
@@ -70,8 +71,8 @@ The commands operate on a `.specexplorerkit/config.json` in the feature folder:
 
 ## Troubleshooting
 
-- **`sek: command not found`** — run `dotnet tool install -g SpecExplorerKit.Tool` and ensure the
-  .NET global tools directory is on your `PATH`.
+- **`sek: command not found`** — for a project-local manifest, restore with
+  `dotnet tool restore --add-source <release-folder>` and use `dotnet tool run sek -- <command>`.
 - **`machine '<name>' not found`** — check the machine name matches a `machine`
   declared in your Cord script (`sek validate` lists them).
 - **Exploration hits a bound** — the modeled behavior is unbounded; tighten the

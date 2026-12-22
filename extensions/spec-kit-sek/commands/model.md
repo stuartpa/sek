@@ -1,3 +1,7 @@
+---
+description: Generate a SEK model program and Cord scenarios from the feature spec.
+---
+
 # `/speckit.sek.model`
 
 Generate a **SpecExplorerKit (SEK) model program** and **Cord** scenarios from the
@@ -6,8 +10,9 @@ explored and verified as a finite-state model.
 
 ## Prerequisites
 
-- The .NET SDK `10.0.303` is installed (`dotnet --version`).
-- The `sek` tool is installed: `dotnet tool install -g SpecExplorerKit.Tool`.
+- A .NET SDK supporting `net10.0` and the .NET 10 runtime are installed.
+- Check `sek version`. If the project pins a local tool, use `dotnet tool run sek --`
+  instead of `sek` throughout. Do not install a different global version.
 - A Spec Kit feature exists with a `spec.md` (and ideally acceptance criteria).
 
 ## Inputs
@@ -55,11 +60,12 @@ documentation.
    Keep this direct unsliced machine when adding focused scenario slices so negative
    conformance remains model-derived.
 
-6. **Scaffold the project.** Create a net8 SDK-style `Model.csproj` referencing the
-   `SpecExplorerKit.Modeling` package, and a `.specexplorerkit/config.json` pointing at the
-   built model assembly and the Cord directory. Use `sek init` as a starting point.
+6. **Scaffold the project.** Create a `net10.0` SDK-style `Model.csproj` referencing
+   `SpecExplorerKit.Modeling` at the exact tool version. `sek init --project path/to/feature`
+   creates the descriptor only. Point it at the built assembly, model type and Cord directory.
 
-7. **Build and validate.** Run:
+7. **Build and validate.** With a `proof` contract run `sek build --project path/to/feature`
+   for attestation instead of `dotnet build`. Otherwise build the project directly:
    ```bash
    dotnet build path/to/Model.csproj
    sek validate --project path/to/feature

@@ -1,3 +1,7 @@
+---
+description: Replay the exploration against the implementation and report conformance.
+---
+
 # `/speckit.sek.verify`
 
 Replay the feature's explored transition system against the **real
@@ -9,7 +13,8 @@ implementation behaves as the model says it should.
 - A SEK model + Cord exist and explore successfully (see `/speckit.sek.explore`).
 - A **binding** exists that maps model actions to implementation calls (an adapter
   assembly + namespace), declared in `.specexplorerkit/config.json`.
-- The `sek` tool is installed: `dotnet tool install -g SpecExplorerKit.Tool`.
+- Check `sek version`. If the project pins a local tool, use `dotnet tool run sek --`
+  instead of `sek` throughout. Do not install a different global version.
 
 ## SEK consumer authority
 
@@ -32,7 +37,8 @@ downstream product's copied SEK documentation.
    ```
    The binding namespace should expose one method per model action label.
 
-2. **Build** the model and the adapter/implementation:
+2. **Build** with `sek build --project path/to/feature` for an attested `proof` contract.
+   Otherwise build the model and the adapter/implementation:
    ```bash
    dotnet build path/to/Model.csproj
    dotnet build path/to/Adapter.csproj
